@@ -1,8 +1,17 @@
 Este programa permite ao usuário fazer operações básicas de soma, subtração, multiplicação e divisão com números reais.
 
-Versão 1.0 - A interface é o próprio console e a entrada do usuário é feita com um comando por linha. Para sair do programa basta digitar 's' + 'Enter'. Ex.:
+Versão 1.0 - Consiste de duas classes 'Main.java' e 'Calculator.java'.
+A interface é o próprio console e a entrada do usuário é feita com um comando por linha seguido da tecla ENTER. Os comandos válidos são:
+- Número real
+- Caracteres '+','-','*','x','/', que representam a operação a ser realizada
+- Caractere '=', que mostra na saída o número guardado na memória (o resultado das operações)
+- Caractere 'c', que limpa o número da memória e o igual a 0
+- Caractere 's', fecha o programa
+
+Ex.:
 
 Entrada
+=
 12
 +
 43
@@ -12,8 +21,14 @@ Entrada
 +
 32
 =
+c
+x
+75
+=
 s
 
 Saída
-43
-75
+0.0
+43.0
+75.0
+0.0
