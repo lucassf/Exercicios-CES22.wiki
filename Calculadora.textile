@@ -1,5 +1,0 @@
-Este programa permite ao usuário fazer operações básicas de soma, subtração, multiplicação e divisão com números reais.
-
-Data da criação das versões:
-
-Versão 1.0 - 15/03/2016
