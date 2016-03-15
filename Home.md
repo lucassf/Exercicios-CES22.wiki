@@ -1,1 +1,1 @@
-Welcome to the Exercicios-CES22 wiki!
+Exercícios realizados durante o primeiro semestre de 2016 para o curso de CES22.
