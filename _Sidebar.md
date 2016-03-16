@@ -1,4 +1,8 @@
 Introdução
-* [Uso de classes e primeiro programa](https://github.com/lucassf/Exercicios-CES22/wiki/Calculadora)
+* [Uso de classes e primeiro programa](https://github.com/lucassf/Exercicios-CES22/wiki/Introdução)
 * [Classe Main.java](https://github.com/lucassf/Exercicios-CES22/wiki/Main.java)
 * [Classe Calculator.java](https://github.com/lucassf/Exercicios-CES22/wiki/Calculator.java)
+
+Herança
+* Superclasses e Subclasses
+* Polimorfismo
