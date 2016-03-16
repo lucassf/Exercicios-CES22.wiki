@@ -1,6 +1,5 @@
-Para a criação deste projeto utilizou-se o conceito básico de classes e como acessar e manipular as variáveis de uma classe externamente.  
-Consiste de duas classes: 'Main.java', responsável pela comunicação usuário-máquina; e 'Calculator.java', que realiza as operações matemáticas e guarda o resultado das operações.  
-A interface é o próprio console e a entrada do usuário é feita com um comando por linha seguido da tecla ENTER. Os comandos válidos são:
+O início deste curso consiste em aprender a como criar classes e acessar e manipular as variáveis e métodos desta classe externamente.  
+O primeiro programa criado se chama "Calculadora". Este consiste de duas classes: '[Main.java](https://github.com/lucassf/Exercicios-CES22/wiki/Main.java)', responsável pela comunicação usuário-máquina; e '[Calculator.java](https://github.com/lucassf/Exercicios-CES22/wiki/Calculator.java)', que realiza as operações matemáticas e guarda o resultado das operações. A interface é o próprio console e a entrada do usuário é feita com um comando por linha seguido da tecla ENTER. Os comandos válidos são:
 - Número real
 - Caracteres '+', '-', '*', 'x', '/': representam a operação a ser realizada
 - Caractere '=': mostra na saída o número guardado na memória com uma casa decimal de precisão (o resultado das operações)
