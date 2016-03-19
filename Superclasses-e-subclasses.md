@@ -96,7 +96,7 @@ class Triangle extends Shape {
 
 ```
 A classe "Main" descrita abaixo mostra a utilização das classes criadas e mais uma vantagem do uso de subclasses: a possibilidade de iterar sobre um array que contem objetos da superclasse sem a necessidade de criar um 'casting' para verificar qual subclasse o método sendo acessado pertence.  
-Caso deseje criar uma nova classe que herde de 'Shapes' (por exemplo uma classe 'Circles') a única modificação na classe Main será a criação de objetos 'Circles' e a adição destes objetos ao array 'shapes'. Não é necessário modificar o loop 'for'.
+Caso deseje criar uma nova classe que herde de 'Shapes' (por exemplo uma classe 'Circles') a única modificação na classe Main será a criação de objetos 'Circles' e a adição destes objetos ao array 'shapes'. Não será necessário modificar o loop 'for'.
 
 ```java
 import java.math.BigDecimal;
