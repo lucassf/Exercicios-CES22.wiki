@@ -19,7 +19,7 @@ class Shape {
 
 }
 ```
-Sejam as subclasses "Square" e "Triangle", herdeiras de "Shape". Nota-se que ambas implementam o método "Area()", mas cada uma realiza operações distintas dentro deste. Além disto, nenhuma delas possui o método "getName()". Logo quando um objeto "Square" ou "Triangle" chamar esta função, estarão na verdade invocando o método da superclasse.
+Sejam as subclasses "Square" e "Triangle", herdeiras de "Shape". Nota-se que ambas implementam o método "Area()", mas cada uma realiza operações distintas dentro deste. Além disto, nenhuma delas possui o método "getName()". Logo, quando um objeto "Square" ou "Triangle" chamar esta função, estarão na verdade invocando o método da superclasse.
 ```java
 
 //Subclasse Quadrado
@@ -95,7 +95,8 @@ class Triangle extends Shape {
 }
 
 ```
-A classe "Main" descrita abaixo mostra a utilização das classes criadas e mais uma vantagem do uso de subclasses: a possibilidade de iterar sobre um array que contem objetos da superclasse sem a necessidade de criar um 'casting' para verificar qual subclasse o método sendo acessado pertence.
+A classe "Main" descrita abaixo mostra a utilização das classes criadas e mais uma vantagem do uso de subclasses: a possibilidade de iterar sobre um array que contem objetos da superclasse sem a necessidade de criar um 'casting' para verificar qual subclasse o método sendo acessado pertence.  
+Caso deseje criar uma nova classe que herde de 'Shapes' (por exemplo uma classe 'Circles') a única modificação na classe Main será a criação de objetos 'Circles' e a adição destes objetos ao array 'shapes'. Não é necessário modificar o loop 'for'.
 
 ```java
 import java.math.BigDecimal;
