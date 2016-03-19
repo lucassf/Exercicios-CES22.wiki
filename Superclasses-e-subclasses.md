@@ -101,7 +101,8 @@ Caso deseje criar uma nova classe que herde de 'Shapes' (por exemplo uma classe 
 ```java
 import java.math.BigDecimal;
 
-class Main{
+class Main {
+
     public static void main(String[] args) {
         Triangle t1 = new Triangle("T1");
         Triangle t2 = new Triangle("T2");
@@ -109,19 +110,23 @@ class Main{
         Square s1 = new Square("S1");
         Square s2 = new Square("S2");
         Square s3 = new Square("S3");
-        t1.setSides(new double[]{3,4,5});
-        t2.setSides(new double[]{6,6,6});
-        t3.setSides(new double[]{2,6,9});
+        t1.setSides(new double[]{3, 4, 5});
+        t2.setSides(new double[]{6, 6, 6});
+        t3.setSides(new double[]{2, 6, 9});
         s1.setSide(3);
         s2.setSide(-12);
         s3.setSide(4);
-        Shape[] shapes = {t1,t2,t3,s1,s2,s3};
+        Shape[] shapes = {t1, t2, t3, s1, s2, s3};
         double area;
-        for (int i=0;i<shapes.length;i++){
-            area = shapes[i].Area();
-            if (area==0)System.out.println(shapes[i].getName()+" não é uma figura válida.");
-            else System.out.println(shapes[i].getName()+" tem "+
-                    (BigDecimal.valueOf(area)).setScale(3,BigDecimal.ROUND_HALF_UP)+" m2 de area.");
+        for (Shape shape : shapes) {
+            area = shape.Area();
+            if (area == 0) {
+                System.out.println(shape.getName() + " não é uma figura válida.");
+            } else {
+                System.out.println(shape.getName() + " tem "
+                        + (BigDecimal.valueOf(area)).setScale(3, BigDecimal.ROUND_HALF_UP)
+                        + " m2 de area.");
+            }
         }
     }
 }
