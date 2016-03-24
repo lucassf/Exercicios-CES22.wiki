@@ -141,5 +141,5 @@ S3 tem 16.000 m2 de area.
 ```
 ##Referências#
 
-[1] http://stackoverflow.com/questions/14845937/java-how-to-set-precision-for-double-value  
-[2] https://docs.oracle.com/javase/tutorial/java/IandI/subclasses.html
+[1] http://stackoverflow.com/questions/14845937/java-how-to-set-precision-for-double-value (como alterar o número de casas decimais de uma variável do tipo ponto flutuante)  
+[2] https://docs.oracle.com/javase/tutorial/java/IandI/subclasses.html (superclasses e subclasses)
