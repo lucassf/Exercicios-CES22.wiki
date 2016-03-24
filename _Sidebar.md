@@ -5,4 +5,4 @@ Introdução
 
 Herança
 * [Superclasses e Subclasses](https://github.com/lucassf/Exercicios-CES22/wiki/Superclasses-e-subclasses)
-* Polimorfismo
+* [Polimorfismo](https://github.com/lucassf/Exercicios-CES22/wiki/Polimorfismo)
