@@ -1,4 +1,4 @@
-O código da calculadora (desenvolvida no primeiro exercício) foi alterado de modo a incluir encapsulamento de métodos e variáveis e tratamento de exceções. Duas novas classes foram criadas: 'WrongInputException' que extende 'Exception' e é responsável por mostrar uma mensagem de erro quando a entrada do usuário é válida; e 'InputHandler' que trata esta excessão. A classe 'Calculator' (vide abaixo) foi modificada para verificar se ocorre uma divisão por zero (a parte do código alterada possui comentário).
+O código da calculadora (desenvolvida no primeiro exercício) foi alterado de modo a incluir encapsulamento de métodos e variáveis e tratamento de exceções. Duas novas classes foram criadas: 'WrongInputException' que extende 'Exception' e é responsável por mostrar uma mensagem de erro quando a entrada do usuário é inválida; e 'InputHandler' que trata esta excessão. A classe 'Calculator' (vide abaixo) foi modificada para verificar se ocorre uma divisão por zero (a parte do código alterada possui comentário).
 ```java
 class Calculator {
 
