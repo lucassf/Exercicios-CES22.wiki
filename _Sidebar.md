@@ -9,6 +9,11 @@ Herança
 
 [Encapsulamento e exceções](https://github.com/lucassf/Exercicios-CES22/wiki/Encapsulamento-e-Exce%C3%A7%C3%B5es)
 
+Networking e Multithreading
+
+* [Aplicação proxy](https://github.com/lucassf/Exercicios-CES22/wiki/Proxy)
+* Multithreads
+
 Swing
 * [Calculadora com interface](https://github.com/lucassf/Exercicios-CES22/wiki/Interface-visual-da-calculadora)
 * [Classe Calculator.java](https://github.com/lucassf/Exercicios-CES22/wiki/Calculator.java)
