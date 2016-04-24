@@ -1,0 +1,227 @@
+O proxy intermédia a comunicação entre o cliente e o servidor por meio de sockets. Ele lança o requerimento do cliente para o servidor. O servidor processa esse requerimento, enviando o resultado do processamento para o cliente, utilizando o proxy como comunicador intermediário. Esta aplicação foi feita utilizando-se threads de modo que mais de um cliente pode se comunicar com o servidor.
+
+Foram criadas duas classes para testar a funcionalidade do programa: Client.java e Server.java. Um vídeo mostrando o programa em execução pode ser encontrado em: https://www.youtube.com/watch?v=pLrpZBC-oaY.
+
+Programa Proxy
+[source,java]
+----
+package proxy;
+
+import java.net.*;
+import java.io.*;
+
+public class ProxyThread implements Runnable {
+
+    private final Socket clientsocket;// socket que comunica-se com o cliente
+    private final Socket serversocket;// socket que comunica-se com o servidor
+
+    public ProxyThread(Socket socket, String hostname, int remoteport) throws IOException {
+        this.clientsocket = socket;
+        serversocket = new Socket(hostname, remoteport);
+    }
+
+    @Override
+    public void run() {
+        // Cria um novo thread para transmitir mensagens do cliente para o servidor.
+        new Thread() {
+            @Override
+            public void run() {
+                uploadToServer();
+            }
+        }.start();
+        // Transmite mensagens do servidor ao cliente
+        downloadFromServer();
+        // Fecha sockets
+        closeSockets();
+    }
+
+    // Recebe a requisição do cliente e a envia ao servidor (upload)
+    private void uploadToServer() {
+        try (BufferedReader from_client = new BufferedReader(
+                        new InputStreamReader(clientsocket.getInputStream()));
+                PrintWriter to_server = new PrintWriter(serversocket.getOutputStream());){
+            String request;
+            while ((request=from_client.readLine()) != null) {
+                to_server.println(request);
+                to_server.flush();
+            }
+        } catch (IOException e) {
+            System.err.println("Erro ao fazer upload para o servidor");
+        }
+    }
+
+    // Recebe a resposta do servidor e a envia ao cliente (download)
+    private void downloadFromServer() {
+        try (BufferedReader from_server = new BufferedReader(
+                        new InputStreamReader(serversocket.getInputStream()));
+                PrintWriter to_client = new PrintWriter(clientsocket.getOutputStream());){
+            String reply;
+            while ((reply=from_server.readLine()) !=null) {
+                to_client.println(reply);
+                to_client.flush();
+            }
+        } catch (IOException e) {
+            System.err.println("Erro ao fazer download");
+        }
+        
+    }
+
+    // Fecha os recursos criados (sockets)
+    private void closeSockets() {
+        try {
+            if (serversocket!=null)serversocket.close();
+            if (clientsocket!=null)clientsocket.close();
+        } catch (IOException e) {
+            System.err.println("Erro ao fechar recursos");
+        }
+    }
+
+//Método main
+    public static void main(String[] args) {
+        int localport = 8080;// Porta referente ao cliente
+        int remoteport = 80;// Porta referente ao servidor
+        String hostname = "";// Nome do servidor
+        boolean active = true;
+        try{
+            hostname = args[0];
+            localport = Integer.parseInt(args[1]);
+            remoteport = Integer.parseInt(args[2]);
+        }catch(Exception e){
+            System.out.println("Argumentos inválidos");
+            System.exit(-1);
+        }
+        //Cria um servidor que comunica-se com o cliente
+        try(ServerSocket serversocket = new ServerSocket(localport)){
+            
+            while (active){
+                ProxyThread proxythread = new ProxyThread(serversocket.accept(),
+                hostname,remoteport);
+                Thread thread = new Thread(proxythread);
+                thread.start();
+            }
+        }catch(IOException e){
+            System.err.println("Erro na comunicação com o servidor");
+        }
+    }
+
+}
+----
+
+Programa do lado do cliente
+[source,java]
+----
+package client;
+
+import java.net.*;
+import java.io.*;
+
+public class Client {
+    
+    public Client() {
+        
+    }
+    
+    //Cria um novo socket que se comunica com o servidor/proxy
+    //A string na entrada do console é escrita na saída do socket. A resposta
+    //enviada pelo servidor (entrada do socket) é exibida no console.
+    public void startConnection(String host, int port) {
+        try (
+                Socket socket = new Socket(host, port);
+                BufferedReader socketinput = new BufferedReader(
+                        new InputStreamReader(socket.getInputStream()));
+                PrintWriter socketoutput = new PrintWriter(socket.getOutputStream());
+                BufferedReader userinput = new BufferedReader(
+                        new InputStreamReader(System.in));) {
+            String s;
+            while ((s = userinput.readLine()) != null&&!s.isEmpty()) {
+                socketoutput.println(s);
+                socketoutput.flush();
+                System.out.println(socketinput.readLine());
+            }
+            userinput.close();
+            socketoutput.close();
+            socketinput.close();
+            socket.close();
+        } catch (IOException e) {
+            System.out.println("Erro na comunicação com o servidor");
+        }
+    }
+    
+    public static void main(String[] args) {
+        if (args.length != 2) {
+            System.exit(-1);
+        }
+        Client client = new Client();
+        client.startConnection(args[0], Integer.parseInt(args[1]));
+    }
+    
+}
+----
+
+Programa do lado do servidor
+[source,java]
+----
+package server;
+
+import java.net.*;
+import java.io.*;
+
+public class Server implements Runnable{
+
+    
+    private final Socket socket;
+    
+    //Cria um novo socket que se comunica com o cliente
+    public Server(Socket socket){
+        this.socket = socket;
+    }
+    
+    // Comunica-se com o cliente, escrevendo a string de entrada invertida na saída.
+    @Override
+    public void run() {
+        try (
+                BufferedReader socketinput = new BufferedReader(
+                        new InputStreamReader(socket.getInputStream()));
+                PrintWriter socketoutput = new PrintWriter(socket.getOutputStream());) {
+            char[] s;
+            char temp;
+            int size;
+            String a;
+            while ((a = socketinput.readLine()) != null) {
+                s = a.toCharArray();
+                size = s.length;
+                for (int i = 0; i < size / 2; i++) {
+                    temp = s[i];
+                    s[i] = s[size - i - 1];
+                    s[size - i - 1] = temp;
+                }
+                socketoutput.println(String.valueOf(s));
+                socketoutput.flush();
+            }
+            socketoutput.close();
+            socketinput.close();
+            socket.close();
+        } catch (IOException e) {
+            System.out.println("Erro na comunicação com o cliente");
+        }
+    }
+
+    public static void main(String[] args) {
+        ServerSocket serversocket;
+        if (args.length != 1) {
+            System.exit(-1);
+        }
+        try {
+            serversocket = new ServerSocket(Integer.parseInt(args[0]));
+            while (true){
+                // Cria uma nova thread para comunicar-se com cliente
+                Thread thread = new Thread(new Server(serversocket.accept()));
+                thread.start();
+            }
+        } catch (IOException e) {
+            System.out.println("Erro no servidor");
+        }
+    }
+
+}
+----
