@@ -11,7 +11,7 @@ Herança
 
 Networking e Multithreading
 
-* [Aplicação proxy](https://github.com/lucassf/Exercicios-CES22/wiki/Proxy)
+* [Aplicação proxy](https://github.com/lucassf/Exercicios-CES22/wiki/Aplica%C3%A7%C3%A3o-proxy)
 * Multithreads
 
 Swing
