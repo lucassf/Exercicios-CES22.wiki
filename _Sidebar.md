@@ -12,7 +12,8 @@ Herança
 Networking e Multithreading
 
 * [Aplicação proxy](https://github.com/lucassf/Exercicios-CES22/wiki/Aplica%C3%A7%C3%A3o-proxy)
-* Multithreads
+* [Multithreads](https://github.com/lucassf/Exercicios-CES22/wiki/Multithreads)
+* [ConsumerProducer.java](https://github.com/lucassf/Exercicios-CES22/wiki/ConsumerProducer.java)
 
 Swing
 * [Calculadora com interface](https://github.com/lucassf/Exercicios-CES22/wiki/Interface-visual-da-calculadora)
