@@ -1,7 +1,7 @@
 Introdução
 * [Uso de classes e primeiro programa](https://github.com/lucassf/Exercicios-CES22/wiki/Introdução)
 * [Classe Main.java](https://github.com/lucassf/Exercicios-CES22/wiki/Classe-Main.java)
-* [Classe Calculator.java](https://github.com/lucassf/Exercicios-CES22/wiki/Calculator.java)
+* [Classe Calculator.java](https://github.com/lucassf/Exercicios-CES22/wiki/Classe-Calculator.java)
 
 Herança
 * [Superclasses e Subclasses](https://github.com/lucassf/Exercicios-CES22/wiki/Superclasses-e-subclasses)
