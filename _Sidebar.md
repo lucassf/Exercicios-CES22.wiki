@@ -28,4 +28,4 @@ JUnit
 
 Design Patterns
 
-*[Projeto](https://github.com/lucassf/Exercicios-CES22/wiki/Design-Patterns)
+* [Projeto](https://github.com/lucassf/Exercicios-CES22/wiki/Design-Patterns)
