@@ -16,7 +16,16 @@ Networking e Multithreading
 * [ConsumerProducer.java](https://github.com/lucassf/Exercicios-CES22/wiki/ConsumerProducer.java)
 
 Swing
+
 * [Calculadora com interface](https://github.com/lucassf/Exercicios-CES22/wiki/Interface-visual-da-calculadora)
 * [Classe Calculator.java](https://github.com/lucassf/Exercicios-CES22/wiki/Calculator.java)
 * [Classe InputHandler.java](https://github.com/lucassf/Exercicios-CES22/wiki/InputHandler.java)
 * [Classe ClaculatorFrame.java](https://github.com/lucassf/Exercicios-CES22/wiki/CalculatorFrame.java)
+
+JUnit
+
+* [Testes para Calculadora](https://github.com/lucassf/Exercicios-CES22/wiki/Testes-Calculadora)
+
+Design Patterns
+
+*[Projeto](https://github.com/lucassf/Exercicios-CES22/wiki/Design-Patterns)
