@@ -25,6 +25,9 @@ Swing
 JUnit
 
 * [Testes para Calculadora](https://github.com/lucassf/Exercicios-CES22/wiki/Testes-Calculadora)
+* [TestSuite.java](https://github.com/lucassf/Exercicios-CES22/wiki/TestSuite.java)
+* [CalculatorTest.java](https://github.com/lucassf/Exercicios-CES22/wiki/CalculatorTest.java)
+* [InputHandlerTest.java](https://github.com/lucassf/Exercicios-CES22/wiki/InputHandlerTest.java)
 
 Design Patterns
 
