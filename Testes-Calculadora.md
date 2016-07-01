@@ -5,7 +5,7 @@ Criou-se somente um método com a anotação @test que itera sobre os os element
 
 **CalculatorTest.java:** Realiza testes parametrizados, onde os parâmetros são respectivamente: um valor, a operação a ser realizada com este valor, e o resultado esperado.Fez-se 5 testes diferentes, sendo que todas as operações aritméticas foram testadas.
 
-TestSuite.java: Suite que quando executado irá testar as duas classes acima descritas.
+**TestSuite.java:** Suite que quando executado irá testar as duas classes acima descritas.
 
 ![](http://i.imgur.com/mQVZSDp.png)  
 Resultado dos testes
