@@ -53,3 +53,5 @@ Foram realizados dois testes: para verificar a funcionalidade do método draw();
 A figura a seguir mostra o resultado dos testes.
 
 ![](http://i.imgur.com/7j4Te48.png)
+
+Vídeo no youtube mostrando o programa em funcionamento: https://youtu.be/I2m_9bMG6ps
